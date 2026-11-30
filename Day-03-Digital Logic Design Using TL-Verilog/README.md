@@ -1,4 +1,3 @@
-<img width="1907" height="1198" alt="Screenshot 2026-11-30 205749" src="https://github.com/user-attachments/assets/996ed359-700c-47f7-a76a-4d0d9fb7bca5" />
 # Day 03 – Digital Logic Design Using TL-Verilog
 
 ## Workshop Information

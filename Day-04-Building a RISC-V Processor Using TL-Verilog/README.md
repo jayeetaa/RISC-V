@@ -728,6 +728,8 @@ The waveform can be used to inspect:
 8. Register-file write-back.
 9. BLT branch decision.
 10. Branch target generation and PC redirection.
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 170036" src="https://github.com/user-attachments/assets/25a458e9-2e13-4eab-9af8-31ce139703ba" />
+<img width="1917" height="1195" alt="Screenshot 2026-12-01 170110" src="https://github.com/user-attachments/assets/acf311cd-3bdd-47bd-988e-8f21f147a1ee" />
 
 ---
 
@@ -757,6 +759,7 @@ The accumulator progresses as follows:
 | 9 | 45 |
 
 The final ADD instruction transfers the accumulated value from `x14` to `x10`.
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 165605" src="https://github.com/user-attachments/assets/17cbc65e-f70b-4bb6-a47f-a2b24a8273ba" />
 
 ### 16.1 Pass and Fail Conditions
 
@@ -786,13 +789,6 @@ The expected result is:
 
 ```text
 x10 = 45
-<img width="1917" height="1198" alt="Screenshot 2026-12-01 165605" src="https://github.com/user-attachments/assets/09c9cf3d-7fea-4949-8895-396777d74c6c" />
-<img width="1916" height="1187" alt="Screenshot 2026-12-01 165650" src="https://github.com/user-attachments/assets/0fe94dc8-1309-48a0-b0aa-6c4a50e825c5" />
-
----
-<img width="1275" height="1177" alt="Screenshot 2026-12-01 165756" src="https://github.com/user-attachments/assets/0469474b-551b-48f5-a989-835312bfb1f3" />
-<img width="715" height="1198" alt="Screenshot 2026-12-01 165815" src="https://github.com/user-attachments/assets/b6d745d0-d0c2-401d-bbe5-b7baf290e2f0" />
-<img width="951" height="1193" alt="Screenshot 2026-12-01 165824" src="https://github.com/user-attachments/assets/648665aa-fc75-4053-8d51-4daa3852518f" />
 
 ## 19. Complete Processor Visualization
 
@@ -807,8 +803,7 @@ The visualization helps understand how the individual blocks work together:
 - The ALU performs ADD and ADDI operations.
 - The write-back logic stores the result.
 - Branch logic determines whether the PC should be redirected.
-<img width="1917" height="1198" alt="Screenshot 2026-12-01 170036" src="https://github.com/user-attachments/assets/3573bb5f-d185-4bc9-8eb3-f8a38c41d149" />
-<img width="1917" height="1195" alt="Screenshot 2026-12-01 170110" src="https://github.com/user-attachments/assets/cb7ebfcb-bc9f-468a-8b1d-bfb31d6fa560" />
+<img width="1916" height="1187" alt="Screenshot 2026-12-01 165650" src="https://github.com/user-attachments/assets/1f6fb4c4-0283-4b69-8591-6cfc56568af0" />
 
 ---
 

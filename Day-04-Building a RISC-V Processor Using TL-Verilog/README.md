@@ -789,6 +789,7 @@ The expected result is:
 
 ```text
 x10 = 45
+```
 
 ## 19. Complete Processor Visualization
 
@@ -806,8 +807,7 @@ The visualization helps understand how the individual blocks work together:
 <img width="1916" height="1187" alt="Screenshot 2026-12-01 165650" src="https://github.com/user-attachments/assets/1f6fb4c4-0283-4b69-8591-6cfc56568af0" />
 
 ---
-
-## 20. Key Learning Outcomes
+### 20. Key Learning Outcomes
 
 Through Day 04 of the RISC-V Based MYTH Workshop, I learned:
 

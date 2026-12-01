@@ -264,8 +264,7 @@ During normal sequential execution:
 **Waveform Observation**
 
 The waveform should show the PC initialized to zero and then advancing by 4 during sequential execution. When a branch is taken, the PC should select the branch target instead.
-
-![Program Counter Waveform](screenshots/pc_waveform.png)
+<img width="1917" height="1188" alt="Screenshot 2026-12-01 114400" src="https://github.com/user-attachments/assets/85503fe7-b9bb-4c01-96b9-316be625c593" />
 
 ---
 
@@ -343,8 +342,7 @@ The instruction-fetch flow is:
 **Waveform Observation**
 
 The waveform should show the instruction-memory address changing with the PC and the corresponding instruction appearing at the read-data output.
-
-![Instruction Fetch Waveform](screenshots/instruction_fetch.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 123823" src="https://github.com/user-attachments/assets/abab5dd6-43dd-4171-8800-337f5feb2428" />
 
 ---
 
@@ -394,8 +392,8 @@ The `==?` operator performs pattern matching. The `x` character represents a don
 - J-type instructions are used for jump operations.
 
 Identifying the format helps the processor determine how the remaining instruction bits should be interpreted.
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 131547" src="https://github.com/user-attachments/assets/28c0f005-5830-446f-a6b5-6ec86d74f79d" />
 
-![Instruction Format Identification](screenshots/instruction_format.png)
 
 ---
 
@@ -443,8 +441,7 @@ For B-type and J-type instructions, the least significant bit is zero because th
 **Waveform Observation**
 
 Observe `$imm` along with `$instr` and the instruction-type signals. The immediate should change according to the currently fetched instruction.
-
-![Immediate Generation](screenshots/immediate_generation.png)
+<img width="1916" height="1198" alt="Screenshot 2026-12-01 141038" src="https://github.com/user-attachments/assets/918f7bc6-a0f3-458c-934e-af6214ad3671" />
 
 ---
 
@@ -494,8 +491,7 @@ The extracted field values are used only when their corresponding validity condi
 **Waveform Observation**
 
 Observe the instruction fields and their validity signals. Check that the required fields are enabled for ADD, ADDI and branch instructions.
-
-![Instruction Fields and Validity](screenshots/instruction_fields_validity.png)
+<img width="1917" height="1197" alt="Screenshot 2026-12-01 141221" src="https://github.com/user-attachments/assets/431bc768-afe1-4ffd-bf9d-cb6191b0aa14" />
 
 ---
 
@@ -548,8 +544,7 @@ ADD and ADDI are identified using their respective opcode patterns.
 **Waveform Observation**
 
 When an ADD instruction is fetched, `$is_add` should be asserted. When ADDI is fetched, `$is_addi` should be asserted. When the BLT instruction is fetched, `$is_blt` should be asserted.
-
-![Individual Instruction Decode](screenshots/instruction_decode.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 144557" src="https://github.com/user-attachments/assets/8a0e7f84-f604-4f10-b13d-2e1bcd52a407" />
 
 ---
 
@@ -602,8 +597,7 @@ In this exercise, the processor connects its read and write signals to the provi
 **Waveform Observation**
 
 Observe the read enables, read addresses, read-data outputs and source operand values. The values supplied to the ALU should correspond to the selected source registers.
-
-![Register File Read](screenshots/register_file_read.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 153552" src="https://github.com/user-attachments/assets/e7204442-ab19-4543-b11a-c4ce32b92a68" />
 
 ---
 
@@ -654,9 +648,7 @@ In the Sum of 1 to 9 program, ADD performs the accumulation and ADDI increments 
 
 Observe `$src1_value`, `$src2_value`, `$imm`, `$is_add`, `$is_addi` and `$result`.
 
-The ALU result should match the arithmetic operation selected by the decoder.
-
-![ADD and ADDI Execution](screenshots/add_addi.png)
+The ALU result should match the arithmetic operation selected by the decoder
 
 ---
 
@@ -696,121 +688,15 @@ In RISC-V, register `x0` is hardwired to zero and cannot be modified.
 
 Check that the write enable is active for instructions that write a result, that the destination address matches `rd`, and that the write data matches the ALU result.
 
-![Register File Write-Back](screenshots/register_file_writeback.png)
-
 ---
 
-## 15. Conditional Branching and Branch Target Calculation
-
-### 15.1 Objective
-
-During normal sequential execution, the PC increments by 4. However, programs also require loops and decision-making.
-
-Conditional branch instructions allow the processor to change the execution sequence depending on a comparison between two register values.
-
-### 15.2 Branch Instructions
-
-The decoder identifies six conditional branch instructions:
-
-| Instruction | Condition |
-|---|---|
-| BEQ | Branch if equal |
-| BNE | Branch if not equal |
-| BLT | Branch if less than (signed) |
-| BGE | Branch if greater than or equal (signed) |
-| BLTU | Branch if less than (unsigned) |
-| BGEU | Branch if greater than or equal (unsigned) |
-
-### 15.3 Branch Decision Logic
-
-The processor compares the two source-register values and generates `$taken_br`.
-
-```tlv
-$taken_br = $is_beq  ? $src1_value == $src2_value :
-            $is_bne  ? $src1_value != $src2_value :
-            $is_blt  ? (($src1_value < $src2_value) ^
-                        ($src1_value[31] != $src2_value[31])) :
-            $is_bge  ? (($src1_value >= $src2_value) ^
-                        ($src1_value[31] != $src2_value[31])) :
-            $is_bltu ? $src1_value < $src2_value :
-            $is_bgeu ? $src1_value >= $src2_value :
-                       1'b0;
-```
-
-The signed comparison logic accounts for the sign bits of the operands. Unsigned comparisons directly compare the values as unsigned quantities.
-
-### 15.4 Branch Target Calculation
-
-The branch target address is calculated by adding the generated immediate to the current PC.
-
-```tlv
-$br_tgt_pc[31:0] = $pc + $imm;
-```
-
-### 15.5 PC Update with Branch Feedback
-
-The PC selects between the branch target and the next sequential address.
-
-```tlv
-$pc[31:0] = >>1$reset ? 32'd0 :
-            >>1$taken_br ? >>1$br_tgt_pc :
-            (>>1$pc + 32'd4);
-```
-
-### 15.6 Working
-
-- If the branch condition is true, `$taken_br` becomes active.
-- The PC is updated with `$br_tgt_pc`.
-- If the branch condition is false, the PC advances by 4.
-- In the Sum of 1 to 9 program, BLT checks whether the counter is less than 10.
-- If the condition is true, execution returns to the loop.
-- Once the condition becomes false, execution continues to the final ADD instruction.
-
-**Waveform Observation**
-
-Observe `$is_blt`, `$src1_value`, `$src2_value`, `$taken_br`, `$br_tgt_pc` and `$pc`.
-
-When the branch condition is satisfied, the next PC should select the branch target. Otherwise, it should continue sequentially.
-
-![Branch Decision and PC Feedback](screenshots/branch_feedback.png)
-
----
-
-## 16. Integration of Processor Components
-
-After implementing the individual processor blocks, the instruction memory, register file and CPU visualization macros are connected.
-
-### 16.1 Macro Instantiation
-
-```tlv
-|cpu
-    m4+imem(@1)
-    m4+rf(@1, @1)
-    //m4+dmem(@4)
-
-m4+cpu_viz(@4)
-```
-
-### 16.2 Explanation
-
-- `m4+imem(@1)` instantiates the instruction memory.
-- `m4+rf(@1, @1)` instantiates the register file.
-- `m4+dmem(@4)` is commented out because the current Sum of 1 to 9 program does not require data-memory operations.
-- `m4+cpu_viz(@4)` enables the CPU visualization in Makerchip.
-
-The individual processor components are connected to form the simple RISC-V processor used in this exercise.
-
-![Complete Processor Integration](screenshots/processor_integration.png)
-
----
-
-## 17. Simulation and Waveform Analysis
+## 15. Simulation and Waveform Analysis
 
 After integrating the processor components, the design is simulated in Makerchip.
 
 The waveform viewer helps observe how the processor signals change during execution.
 
-### 17.1 Important Signals to Observe
+### 15.1 Important Signals to Observe
 
 | Signal | Purpose |
 |---|---|
@@ -828,7 +714,7 @@ The waveform viewer helps observe how the processor signals change during execut
 | `$rf_wr_en` | Register write enable |
 | `$rf_wr_data` | Register write data |
 
-### 17.2 What the Waveform Demonstrates
+### 15.2 What the Waveform Demonstrates
 
 The waveform can be used to inspect:
 
@@ -843,11 +729,9 @@ The waveform can be used to inspect:
 9. BLT branch decision.
 10. Branch target generation and PC redirection.
 
-![Complete Processor Waveform](screenshots/processor_waveform.png)
-
 ---
 
-## 18. Final Result Verification
+## 16. Final Result Verification
 
 The Sum of 1 to 9 program uses the following registers:
 
@@ -874,7 +758,7 @@ The accumulator progresses as follows:
 
 The final ADD instruction transfers the accumulated value from `x14` to `x10`.
 
-### 18.1 Pass and Fail Conditions
+### 16.1 Pass and Fail Conditions
 
 The final result is checked using:
 
@@ -884,14 +768,14 @@ The final result is checked using:
 *failed = 1'b0;
 ```
 
-### 18.2 Explanation
+### 16.2 Explanation
 
 - `cpu/xreg[10]` refers to register `x10` in the CPU hierarchy.
 - `>>5` identifies the specified pipeline stage in the TL-Verilog hierarchy.
 - The pass condition checks whether the value in `x10` equals the expected sum.
 - The fail condition is kept at zero in this implementation.
 
-### 18.3 Expected Result
+### 16.3 Expected Result
 
 ```text
 Decimal      = 45
@@ -902,11 +786,13 @@ The expected result is:
 
 ```text
 x10 = 45
-```
-
-![Final Result Verification](screenshots/final_result.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 165605" src="https://github.com/user-attachments/assets/09c9cf3d-7fea-4949-8895-396777d74c6c" />
+<img width="1916" height="1187" alt="Screenshot 2026-12-01 165650" src="https://github.com/user-attachments/assets/0fe94dc8-1309-48a0-b0aa-6c4a50e825c5" />
 
 ---
+<img width="1275" height="1177" alt="Screenshot 2026-12-01 165756" src="https://github.com/user-attachments/assets/0469474b-551b-48f5-a989-835312bfb1f3" />
+<img width="715" height="1198" alt="Screenshot 2026-12-01 165815" src="https://github.com/user-attachments/assets/b6d745d0-d0c2-401d-bbe5-b7baf290e2f0" />
+<img width="951" height="1193" alt="Screenshot 2026-12-01 165824" src="https://github.com/user-attachments/assets/648665aa-fc75-4053-8d51-4daa3852518f" />
 
 ## 19. Complete Processor Visualization
 
@@ -921,8 +807,8 @@ The visualization helps understand how the individual blocks work together:
 - The ALU performs ADD and ADDI operations.
 - The write-back logic stores the result.
 - Branch logic determines whether the PC should be redirected.
-
-![Final RISC-V CPU Visualization](screenshots/cpu_visualization.png)
+<img width="1917" height="1198" alt="Screenshot 2026-12-01 170036" src="https://github.com/user-attachments/assets/3573bb5f-d185-4bc9-8eb3-f8a38c41d149" />
+<img width="1917" height="1195" alt="Screenshot 2026-12-01 170110" src="https://github.com/user-attachments/assets/cb7ebfcb-bc9f-468a-8b1d-bfb31d6fa560" />
 
 ---
 
@@ -931,25 +817,15 @@ The visualization helps understand how the individual blocks work together:
 Through Day 04 of the RISC-V Based MYTH Workshop, I learned:
 
 1. **RISC-V Processor Architecture:** Understood the major functional blocks of a processor and how they communicate.
-
 2. **Program Counter:** Learned how the PC is initialized, incremented and updated during branch execution.
-
 3. **Instruction Fetching:** Understood how instructions are fetched from instruction memory using the PC address.
-
 4. **Instruction Decoding:** Learned how opcode bits identify instruction formats and individual operations.
-
 5. **Immediate Generation:** Understood how immediate values are reconstructed for different RISC-V instruction formats.
-
 6. **Register File:** Learned how source operands are read and how results are written into destination registers.
-
 7. **ALU Operations:** Implemented ADD and ADDI arithmetic operations.
-
 8. **Branch Logic:** Understood how conditional branch instructions compare register values and change program flow.
-
 9. **TL-Verilog and Makerchip:** Gained practical experience in describing, simulating and visualizing processor hardware using TL-Verilog.
-
 10. **Processor Verification:** Used waveform analysis and pass/fail conditions to verify the final result.
-
 ---
 
 ## 21. Conclusion

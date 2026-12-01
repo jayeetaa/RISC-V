@@ -136,10 +136,6 @@ The basic processor execution flow is:
 
 The branch logic works alongside the normal execution path. It determines whether the processor should continue with the next sequential instruction or jump to a branch target.
 
-### 4.3 Processor Architecture Diagram
-
-![RISC-V Processor Architecture](screenshots/riscv_processor_architecture.png)
-
 ---
 
 ## 5. Program Used – Sum of 1 to 9

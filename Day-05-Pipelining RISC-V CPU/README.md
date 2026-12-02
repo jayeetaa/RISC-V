@@ -196,16 +196,3 @@ The Day 5 implementation demonstrates a pipelined RISC-V CPU using TL-Verilog. I
 The implementation also introduces forwarding and valid-signal-based control to manage pipeline dependencies and supports load/store operations through data memory.
 
 This completes the Day 5 RISC-V pipelining implementation and its Sum of 1 to 9 verification test.
-
-## Repository Structure
-
-```text
-RISC-V-MYTH/
-│
-└── Day-05/
-    ├── README.md
-    ├── Day-05.tlv
-    └── screenshots/
-        ├── cpu_visualization.png
-        └── simulation_result.png
-```

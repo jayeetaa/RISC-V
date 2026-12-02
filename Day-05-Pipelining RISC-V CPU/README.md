@@ -209,5 +209,3 @@ RISC-V-MYTH/
         ├── cpu_visualization.png
         └── simulation_result.png
 ```
-
-*Note: Add your actual TL-Verilog source file and Makerchip screenshots to the repository. The filenames above are suggested names.*
